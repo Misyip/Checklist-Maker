@@ -22,7 +22,6 @@ let currentFilter = 'all';
 let isEditingMode = false;
 let db = null;
 
-// --- IndexedDB Connection ---
 function initDB() {
   const request = indexedDB.open('DynamicTrackerDB_v3', 1);
 
@@ -86,7 +85,6 @@ function loadStateLocalStorage() {
   renderApp();
 }
 
-// --- Mode Toggle Logic ---
 function toggleEditMode() {
   isEditingMode = !isEditingMode;
   const body = document.getElementById('appBody');
@@ -112,7 +110,6 @@ function toggleEditMode() {
   renderTable();
 }
 
-// --- Core UI Rendering ---
 function renderApp() {
   document.getElementById('pageTitle').innerText = appState.title || "My Custom Tracker";
   document.getElementById('pageSubtitle').innerText = appState.subtitle || "Example description";
@@ -184,14 +181,14 @@ function renderTable() {
 
     let rowHTML = '';
     
-    // Checkbox Cell
+    // 3. Render Checkbox Cell
     rowHTML += `
       <td class="checkbox-cell">
         <input type="checkbox" class="custom-checkbox" ${row.done ? 'checked' : ''} ${row.isOptional ? 'disabled' : ''} onchange="toggleRowDone('${row.id}')">
       </td>
     `;
 
-    // Dynamic Text Data Cells
+    // 4. Render Dynamic Text Data Cells
     appState.columns.forEach(col => {
       const cellVal = row.cells[col.id] !== undefined ? row.cells[col.id] : '';
       if (isEditingMode) {
@@ -201,7 +198,7 @@ function renderTable() {
       }
     });
 
-    // Type / Optional Status Select
+    // 5. Render Type / Optional Status Select
     if (isEditingMode) {
       rowHTML += `
         <td>
@@ -217,7 +214,7 @@ function renderTable() {
       rowHTML += `<td><span style="color: ${badgeColor}; font-weight: 700; text-transform: uppercase; font-size: 0.85rem;">${badgeText}</span></td>`;
     }
 
-    // Row Delete Action (Edit mode only)
+    // 6. Render Row Delete Action (Edit mode only)
     if (isEditingMode) {
       rowHTML += `
         <td class="action-cell">
@@ -231,7 +228,7 @@ function renderTable() {
   });
 }
 
-// --- Data Modification Handlers ---
+// Data Modification
 function updateColumnTitle(colId, element) {
   if (!isEditingMode) return;
   const newTitle = element.innerText.trim();
@@ -349,7 +346,7 @@ function resetTracker() {
   renderApp();
 }
 
-// --- File Import & Export ---
+// JSON Import & Export
 function exportData() {
   const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState, null, 2));
   const downloadAnchor = document.createElement('a');
@@ -387,5 +384,4 @@ function importData(event) {
   event.target.value = ''; // Reset file input
 }
 
-// Initialize Database & Application
 window.addEventListener('DOMContentLoaded', initDB);
