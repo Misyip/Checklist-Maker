@@ -32,7 +32,6 @@ body {
   position: relative;
 }
 
-/* Top Right Action Bar */
 .top-actions {
   position: absolute;
   top: 0;
@@ -88,7 +87,6 @@ header {
   background: rgba(255, 255, 255, 0.02);
 }
 
-/* Progress Widget */
 .progress-section {
   background: var(--panel-bg);
   border: 1px solid var(--border-color);
@@ -160,7 +158,6 @@ header {
 .dot.green { background: var(--accent-green); box-shadow: 0 0 6px var(--accent-green); }
 .dot.gray { background: var(--accent-gray); }
 
-/* Controls Panel */
 .controls-panel {
   background: var(--panel-bg);
   border: 1px solid var(--border-color);
@@ -265,7 +262,6 @@ header {
   border-color: var(--gta-yellow);
 }
 
-/* Table Styles */
 .table-container {
   background: var(--panel-bg);
   border: 1px solid var(--border-color);
@@ -339,7 +335,6 @@ tr.row-item:hover {
   background: rgba(255, 255, 255, 0.03);
 }
 
-/* Status Styling */
 tr.status-done td.editable-cell {
   text-decoration: line-through;
   opacity: 0.75;
@@ -367,7 +362,6 @@ tr.status-optional td.editable-cell {
   background: rgba(255, 255, 255, 0.05);
 }
 
-/* Custom Checkbox */
 .checkbox-cell {
   text-align: center;
   width: 50px;
